@@ -16,7 +16,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { AppHeader } from "@/components/AppHeader";
 import { useTheme } from "@/components/ThemeProvider";
-import { ADVISORS, ADVISOR_IDS, type AdvisorId, type CustomAdvisor, type AdvisorForDiscussion } from "@/lib/advisors";
+import { ADVISORS, type AdvisorId, type CustomAdvisor, type AdvisorForDiscussion } from "@/lib/advisors";
 import { apiUrl } from "@/lib/api";
 import { useTickerAutocomplete } from "@/lib/hooks/useTickerAutocomplete";
 import type { DiscussionMessage } from "@/lib/discussion";
@@ -29,7 +29,6 @@ function HomeContent() {
   const searchParams = useSearchParams();
   const symbolFromUrl = searchParams.get("symbol")?.trim().toUpperCase();
   const [symbol, setSymbol] = useState(DEFAULT_SYMBOL);
-  const [inputSymbol, setInputSymbol] = useState(DEFAULT_SYMBOL);
   const [companyName, setCompanyName] = useState<string | null>(null);
   const [sentiment, setSentiment] = useState<StockSentimentSummary | null>(null);
   const [discussion, setDiscussion] = useState<DiscussionMessage[]>([]);
@@ -250,7 +249,6 @@ function HomeContent() {
           <Hero
             onSelectSymbol={handleSelectSymbol}
             currentSymbol={symbol}
-            isLoading={loading}
           />
 
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">

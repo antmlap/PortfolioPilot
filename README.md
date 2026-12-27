@@ -14,6 +14,8 @@ This project is for educational and research purposes only. It does not provide 
 
 ## Run locally
 
+Use Node.js 22.12 or newer.
+
 1. Copy `.env.example` to `.env.local` and optionally add your Gemini API key:
    ```bash
    cp .env.example .env.local
@@ -38,11 +40,11 @@ The app requests Yahoo Finance data at runtime. If the feed fails, the analysis 
 
 ## Local checks
 
-Run `npm ci`, then `npm run typecheck` and `npm test`. Tests use synthetic quotes and require no API keys. Building the site downloads fonts from Google Fonts.
+Run `npm ci`, then `npm run lint`, `npm run typecheck` and `npm test`. Tests use synthetic quotes and require no API keys. Building the site downloads fonts from Google Fonts.
 
 ## Stack
 
-- **Next.js 14** (App Router), React 18, TypeScript
+- **Next.js 16** (App Router), React 19, TypeScript
 - Tailwind CSS, Recharts, Lucide icons
 - APIs: `/api/sentiment`, `/api/discussion` (with validation and error handling)
 

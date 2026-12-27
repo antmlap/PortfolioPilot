@@ -1,4 +1,4 @@
-import { ADVISORS, type AdvisorForDiscussion } from "./advisors";
+import type { AdvisorForDiscussion } from "./advisors";
 import type { DiscussionMessage } from "./discussion";
 import { getAi, extractText, GEMINI_MODEL, withRetry, ADVISOR_CALL_DELAY_MS } from "./gemini-client";
 import type { StockSentimentSummary } from "./sentiment";

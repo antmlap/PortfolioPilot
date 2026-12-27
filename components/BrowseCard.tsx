@@ -32,10 +32,9 @@ interface MoverCardProps {
   name: string;
   price: number;
   changePercent: number;
-  change: number;
 }
 
-export function MoverCard({ symbol, name, price, changePercent, change }: MoverCardProps) {
+export function MoverCard({ symbol, name, price, changePercent }: MoverCardProps) {
   const isPositive = changePercent >= 0;
   return (
     <TickerRow href={`/?symbol=${encodeURIComponent(symbol)}`}>

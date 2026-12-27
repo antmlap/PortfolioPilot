@@ -4,7 +4,6 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import { AppHeader } from "@/components/AppHeader";
 import type { StockSentimentSummary } from "@/lib/sentiment";
 import type { StockHistoryPoint } from "@/lib/stock-history";
-import { apiUrl } from "@/lib/api";
 import { useClickOutside } from "@/lib/hooks/useClickOutside";
 import { useTickerAutocomplete } from "@/lib/hooks/useTickerAutocomplete";
 import { SentimentGauge } from "@/components/SentimentGauge";

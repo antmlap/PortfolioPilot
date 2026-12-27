@@ -149,7 +149,6 @@ export default function BrowsePage() {
                         name={m.name}
                         price={m.price}
                         changePercent={m.changePercent}
-                        change={m.change}
                       />
                     </li>
                   ))}
@@ -169,7 +168,6 @@ export default function BrowsePage() {
                         name={m.name}
                         price={m.price}
                         changePercent={m.changePercent}
-                        change={m.change}
                       />
                     </li>
                   ))}

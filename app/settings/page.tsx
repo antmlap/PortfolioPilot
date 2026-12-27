@@ -1,16 +1,14 @@
 "use client";
 
-import { useTheme, type ThemeId } from "@/components/ThemeProvider";
+import { useTheme } from "@/components/ThemeProvider";
 import { AppHeader } from "@/components/AppHeader";
 
 function ThemeCard({
-  id,
   name,
   description,
   selected,
   onSelect,
 }: {
-  id: ThemeId;
   name: string;
   description: string;
   selected: boolean;
@@ -100,7 +98,6 @@ export default function SettingsPage() {
             {themes.map((t) => (
               <ThemeCard
                 key={t.id}
-                id={t.id}
                 name={t.name}
                 description={t.description}
                 selected={theme === t.id}

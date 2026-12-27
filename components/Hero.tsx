@@ -7,10 +7,9 @@ const POPULAR_SYMBOLS = ["AAPL", "MSFT", "GOOGL", "NVDA", "AMZN", "TSLA", "META"
 interface HeroProps {
   onSelectSymbol: (symbol: string) => void;
   currentSymbol?: string;
-  isLoading?: boolean;
 }
 
-export function Hero({ onSelectSymbol, currentSymbol, isLoading }: HeroProps) {
+export function Hero({ onSelectSymbol, currentSymbol }: HeroProps) {
   return (
     <section
       className="rounded-lg border-2 border-orange bg-orange-mute p-8 sm:p-10"
