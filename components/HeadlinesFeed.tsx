@@ -8,6 +8,7 @@ interface Headline {
 
 interface HeadlinesFeedProps {
   headlines: Headline[];
+  demo?: boolean;
   className?: string;
 }
 
@@ -23,11 +24,11 @@ function formatDateLabel(dateStr: string): string {
   }
 }
 
-export function HeadlinesFeed({ headlines, className }: HeadlinesFeedProps) {
+export function HeadlinesFeed({ headlines, demo, className }: HeadlinesFeedProps) {
   return (
     <div className={className}>
       <h3 className="text-xs font-medium text-mute uppercase tracking-wider mb-3">
-        Recent news
+        {demo ? "Sample headlines" : "Recent news"}
       </h3>
       <ul className="space-y-0 max-h-[320px] overflow-y-auto scrollbar-thin">
         {headlines.map((h, i) => (

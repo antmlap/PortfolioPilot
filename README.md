@@ -8,9 +8,9 @@ This project is for educational and research purposes only. It does not provide 
 
 - **Discussion panel**: Warren Buffett, Peter Lynch, Ray Dalio, Benjamin Graham, and Cathie Wood as distinct AI personas with their real-world philosophies.
 - **Discussion**: Agents discuss pros and cons of a stock; messages stream in for a live feel.
-- **Real-time sentiment**: Gauge and recent headlines (mock data; plug in News API for production).
+- **Momentum and headlines**: A price-based gauge and recent headlines from Yahoo Finance, with clearly labeled sample data if the feed is unavailable.
 - **Historical comparison**: Chart of sentiment vs actual return and **outperform rate** — % of periods the stock beat its sentiment-implied return.
-- **Production-ready**: Input validation, structured API errors, accessibility (focus, skip link, ARIA), error boundary, and responsive layout.
+- **Interface**: Input validation, structured API errors, keyboard navigation, and responsive layout.
 
 ## Run locally
 
@@ -34,7 +34,11 @@ npm run build
 npm start
 ```
 
-Set `GEMINI_API_KEY` in your deployment environment for live AI discussions. Sentiment and historical data are currently mocked; see **Extending** below.
+The app requests Yahoo Finance data at runtime. If the feed fails, the analysis page labels simulated metrics and uses a scripted discussion. Portfolio chat pauses when any holding lacks market data. Earnings and IPO calendars always contain sample events. Browse lists flag sample movers when the feed is unavailable.
+
+## Local checks
+
+Run `npm ci`, then `npm run typecheck` and `npm test`. Tests use synthetic quotes and require no API keys. Building the site downloads fonts from Google Fonts.
 
 ## Stack
 

@@ -33,31 +33,6 @@ export async function POST(request: NextRequest) {
       ? body.entryDetails
       : {};
 
-  const portfolioContext: PortfolioContextItem[] = await Promise.all(
-    symbols.map(async (symbol) => {
-      const summary = await getStockSentiment(symbol);
-      const details = entryDetails[symbol];
-      return {
-        symbol: summary.symbol,
-        shares: details?.shares,
-        investedDollars: details?.investedDollars,
-        pe: summary.pe,
-        forwardPE: summary.forwardPE,
-        marketCap: summary.marketCap,
-        beta: summary.beta,
-        fiftyTwoWeekPct: summary.fiftyTwoWeekPct,
-        return1M: summary.return1M,
-        vsSpy1M: summary.vsSpy1M,
-        volumeVsAvg: summary.volumeVsAvg,
-        dividendYield: summary.dividendYield,
-        eps: summary.eps,
-        currentSentiment: summary.currentSentiment,
-        newsHeadlines: summary.newsHeadlines,
-        headline: summary.recentHeadlines[0]?.text,
-      };
-    })
-  );
-
   if (!hasGeminiApiKey()) {
     return NextResponse.json({
       message: {
@@ -67,6 +42,39 @@ export async function POST(request: NextRequest) {
       },
     });
   }
+
+  const summaries = await Promise.all(symbols.map(getStockSentiment));
+  if (summaries.some((summary) => summary.source === "demo")) {
+    return NextResponse.json({
+      message: {
+        role: "model",
+        content: "Market data is unavailable for some holdings. Try again later.",
+      },
+    }, { status: 503 });
+  }
+
+  const portfolioContext: PortfolioContextItem[] = summaries.map((summary) => {
+    const { symbol } = summary;
+    const details = entryDetails[symbol];
+    return {
+      symbol: summary.symbol,
+      shares: details?.shares,
+      investedDollars: details?.investedDollars,
+      pe: summary.pe,
+      forwardPE: summary.forwardPE,
+      marketCap: summary.marketCap,
+      beta: summary.beta,
+      fiftyTwoWeekPct: summary.fiftyTwoWeekPct,
+      return1M: summary.return1M,
+      vsSpy1M: summary.vsSpy1M,
+      volumeVsAvg: summary.volumeVsAvg,
+      dividendYield: summary.dividendYield,
+      eps: summary.eps,
+      currentSentiment: summary.currentSentiment,
+      newsHeadlines: summary.newsHeadlines,
+      headline: summary.recentHeadlines[0]?.text,
+    };
+  });
 
   try {
     const text = await generatePortfolioChatReply(messages, portfolioContext, advisorId);

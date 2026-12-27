@@ -40,6 +40,7 @@ export interface SentimentVsPerformance {
 }
 
 export interface StockSentimentSummary {
+  source: "yahoo" | "demo";
   symbol: string;
   currentSentiment: number;
   currentLevel: SentimentLevel;
@@ -83,10 +84,9 @@ function hashSymbol(symbol: string): number {
 }
 
 /** Generate mock sentiment + performance for demo. Replace with real API in production. */
-export function getMockStockSentiment(symbol: string): StockSentimentSummary {
-  const now = new Date();
+export function getMockStockSentiment(symbol: string, now = new Date()): StockSentimentSummary {
   const seed = (hashSymbol(symbol) % 100) / 100;
-  const timeSeed = (now.getHours() * 60 + now.getMinutes()) / (24 * 60);
+  const timeSeed = (hashSymbol(formatDate(now)) % 100) / 100;
   const combined = (seed * 0.7 + timeSeed * 0.3);
   const currentScore = -0.75 + combined * 1.5;
   const clamp = (x: number) => Math.max(-1, Math.min(1, x));
@@ -98,12 +98,14 @@ export function getMockStockSentiment(symbol: string): StockSentimentSummary {
   const historical: SentimentVsPerformance[] = [];
   for (let i = 90; i >= 0; i -= 10) {
     const d = new Date(now);
-    d.setDate(d.getDate() - i);
-    const sent = -0.5 + Math.random();
-    const actualRet = (Math.random() - 0.4) * 15;
+    d.setUTCDate(d.getUTCDate() - i);
+    // Separate requests for the chart and discussion must see the same sample.
+    const day = formatDate(d);
+    const sent = (hashSymbol(day + symbol) % 1000) / 1000 - 0.5;
+    const actualRet = ((hashSymbol(symbol + day) % 1000) / 1000 - 0.4) * 15;
     const expectedRet = sent * 8;
     historical.push({
-      date: formatDate(d),
+      date: day,
       sentimentScore: sent,
       actualReturn: actualRet,
       expectedFromSentiment: expectedRet,
@@ -116,6 +118,7 @@ export function getMockStockSentiment(symbol: string): StockSentimentSummary {
     historical.reduce((s, h) => s + (h.actualReturn - h.expectedFromSentiment), 0) / historical.length;
 
   return {
+    source: "demo",
     symbol,
     currentSentiment: Math.round(currentScore * 100) / 100,
     currentLevel: scoreToLevel(currentScore),

@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "typecheck": "tsc --noEmit --incremental false",
+    "test": "tsc --module commonjs --target es2020 --skipLibCheck --strict --outDir .test-build tests/market-data.test.ts && node --test .test-build/tests/market-data.test.js",
     "deploy": "vercel --prod"
   },
   "dependencies": {
@@ -14,7 +16,7 @@
     "clsx": "^2.1.1",
     "dotenv": "^17.3.1",
     "lucide-react": "^0.460.0",
-    "next": "14.2.18",
+    "next": "14.2.35",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "recharts": "^2.13.3",

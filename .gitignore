@@ -17,6 +17,7 @@ out/
 # build
 build
 dist
+.test-build/
 
 # debug
 npm-debug.log*

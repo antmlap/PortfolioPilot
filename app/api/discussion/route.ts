@@ -34,6 +34,13 @@ async function runDiscussion(
     outperformRate: sentimentSummary.outperformRate,
     recentHeadlines: sentimentSummary.recentHeadlines,
   };
+  if (sentimentSummary.source === "demo") {
+    return {
+      messages: generateMockDiscussion(symbol, summary, advisors.map((a) => a.id)),
+      fromMock: true,
+      fallbackReason: "Market data unavailable. This discussion uses sample data.",
+    };
+  }
   if (hasGeminiApiKey()) {
     try {
       const messages = await generateDiscussionWithGeminiFromAdvisors(
@@ -44,12 +51,11 @@ async function runDiscussion(
       );
       return { messages, fromMock: false };
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
       console.error("Gemini discussion error (e.g. rate limit or token limit):", err);
       return {
         messages: generateMockDiscussion(symbol, summary, advisors.map((a) => a.id)),
         fromMock: true,
-        fallbackReason: msg.slice(0, 200),
+        fallbackReason: "The discussion service is unavailable.",
       };
     }
   }

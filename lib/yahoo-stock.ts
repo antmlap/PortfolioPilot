@@ -200,6 +200,7 @@ export async function getStockDataFromYahoo(symbol: string): Promise<StockSentim
         ];
 
   return {
+    source: "yahoo",
     symbol: sym,
     currentSentiment,
     currentLevel,

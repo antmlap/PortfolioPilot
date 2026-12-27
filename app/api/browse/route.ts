@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
+import { screenerQuoteToMover } from "@/lib/browse-movers";
 import type { BrowseData, BrowseEarning, BrowseIpo, BrowseMover } from "@/lib/browse-types";
+
+export const dynamic = "force-dynamic";
 
 /** Mock upcoming earnings (replace with real calendar API when available). */
 function getMockEarnings(): BrowseEarning[] {
@@ -58,6 +61,7 @@ function getMockMovers(): { topGainers: BrowseMover[]; topLosers: BrowseMover[] 
   ];
   return {
     topGainers: gainers.map(([symbol, name, price, pct]) => ({
+      source: "demo",
       symbol,
       name,
       price,
@@ -65,28 +69,13 @@ function getMockMovers(): { topGainers: BrowseMover[]; topLosers: BrowseMover[] 
       change: Math.round(price * (pct / 100) * 100) / 100,
     })),
     topLosers: losers.map(([symbol, name, price, pct]) => ({
+      source: "demo",
       symbol,
       name,
       price,
       changePercent: pct,
       change: Math.round(price * (pct / 100) * 100) / 100,
     })),
-  };
-}
-
-/** Map Yahoo screener quote to BrowseMover. Handles optional/raw fields. */
-function screenerQuoteToMover(q: Record<string, unknown>): BrowseMover | null {
-  const price = Number((q.regularMarketPrice as number) ?? (q as { regularMarketPrice?: { raw?: number } }).regularMarketPrice?.raw ?? 0);
-  const change = Number((q.regularMarketChange as number) ?? (q as { regularMarketChange?: { raw?: number } }).regularMarketChange?.raw ?? 0);
-  const changePct = Number((q.regularMarketChangePercent as number) ?? (q as { regularMarketChangePercent?: { raw?: number } }).regularMarketChangePercent?.raw ?? 0);
-  const symbol = String(q.symbol ?? "");
-  if (!symbol || Number.isNaN(price)) return null;
-  return {
-    symbol,
-    name: String(q.longName ?? q.shortName ?? symbol),
-    price: Math.round(price * 100) / 100,
-    changePercent: Math.round(changePct * 100) / 100,
-    change: Math.round(change * 100) / 100,
   };
 }
 

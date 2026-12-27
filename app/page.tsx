@@ -90,6 +90,7 @@ function HomeContent() {
     fetchIdRef.current += 1;
     const thisFetchId = fetchIdRef.current;
     setLoading(true);
+    setSentiment(null);
     setError(null);
     setDiscussion([]);
     setDiscussionFromMock(false);
@@ -382,6 +383,11 @@ function HomeContent() {
           )}
 
           {!error && loading && <MetricsSkeleton />}
+          {!error && sentiment?.source === "demo" && (
+            <p role="status" className="rounded-md border border-border bg-surface p-3 text-sm text-ink">
+              Market data is unavailable. The following metrics, headlines and performance history are simulated.
+            </p>
+          )}
           {!error && sentiment && (
             <MetricsCards
               pe={sentiment.pe}
@@ -439,12 +445,14 @@ function HomeContent() {
                     <SentimentGauge
                       score={sentiment.currentSentiment}
                       level={sentiment.currentLevel}
-                      label="Momentum (sentiment)"
+                      label={sentiment.source === "demo" ? "Sample momentum" : "Momentum (sentiment)"}
                     />
-                    <p className="text-xs text-mute mt-2">From price data: 1-day, 1M return, 52w position</p>
+                    {sentiment.source === "yahoo" && (
+                      <p className="text-xs text-mute mt-2">From price data: 1-day, 1M return, 52w position</p>
+                    )}
                   </section>
                   <section className="rounded-lg border-2 border-orange bg-orange-mute p-6">
-                    <HeadlinesFeed headlines={sentiment.recentHeadlines} />
+                    <HeadlinesFeed headlines={sentiment.recentHeadlines} demo={sentiment.source === "demo"} />
                   </section>
                   <section className="rounded-lg border-2 border-orange bg-orange-mute p-6">
                     <h2 className="text-xs font-medium text-mute uppercase tracking-wider mb-4">

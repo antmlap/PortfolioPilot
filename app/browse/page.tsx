@@ -139,7 +139,7 @@ export default function BrowsePage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-            <BrowseSection title="Gainers" icon={TrendingUp}>
+            <BrowseSection title={data?.topGainers[0]?.source === "demo" ? "Gainers (sample)" : "Gainers"} icon={TrendingUp}>
               {data?.topGainers.length ? (
                 <ul className="divide-y divide-border/60" role="list">
                   {data.topGainers.map((m) => (
@@ -159,7 +159,7 @@ export default function BrowsePage() {
               )}
             </BrowseSection>
 
-            <BrowseSection title="Losers" icon={TrendingDown}>
+            <BrowseSection title={data?.topLosers[0]?.source === "demo" ? "Losers (sample)" : "Losers"} icon={TrendingDown}>
               {data?.topLosers.length ? (
                 <ul className="divide-y divide-border/60" role="list">
                   {data.topLosers.map((m) => (
@@ -179,7 +179,7 @@ export default function BrowsePage() {
               )}
             </BrowseSection>
 
-            <BrowseSection title="Earnings" icon={Calendar}>
+            <BrowseSection title="Earnings (sample)" icon={Calendar}>
               {data?.upcomingEarnings.length ? (
                 <ul className="divide-y divide-border/60" role="list">
                   {data.upcomingEarnings.map((e) => (
@@ -198,7 +198,7 @@ export default function BrowsePage() {
               )}
             </BrowseSection>
 
-            <BrowseSection title="IPOs" icon={Rocket}>
+            <BrowseSection title="IPOs (sample)" icon={Rocket}>
               {data?.upcomingIpos.length ? (
                 <ul className="divide-y divide-border/60" role="list">
                   {data.upcomingIpos.map((ipo) => (

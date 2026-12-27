@@ -3,6 +3,7 @@
  */
 
 export interface BrowseMover {
+  source: "yahoo" | "demo";
   symbol: string;
   name: string;
   price: number;
